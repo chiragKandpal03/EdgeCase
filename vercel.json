@@ -1,0 +1,10 @@
+{
+  "services": {
+    "api": { "root": "backend", "entrypoint": "Dockerfile" },
+    "web": { "root": "frontend", "framework": "vite" }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "api" } },
+    { "source": "/(.*)", "destination": { "service": "web" } }
+  ]
+}
